@@ -2,12 +2,34 @@
 <html lang="en">
 <head>
 
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-714JBVJZEV"></script>
+  <!-- Google tag (gtag.js), for people only: a desktop browser is counted from the first movement of the pointer,
+       a key, the wheel or a touch on, and at once on its later visits (programs that run a real browser load a page
+       and move nothing); a phone is counted when the page loads; a browser driven by a program is not counted -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-714JBVJZEV');
+    (function () {
+      if (navigator.webdriver) return;
+      function load_tag() {
+        gtag('js', new Date());
+        gtag('config', 'G-714JBVJZEV');
+        var tag = document.createElement("script");
+        tag.async = true;
+        tag.src = "https://www.googletagmanager.com/gtag/js?id=G-714JBVJZEV";
+        document.head.appendChild(tag);
+      }
+      var person = /Android|iPhone|iPad|Mobile/.test(navigator.userAgent);
+      try { person = person || localStorage.getItem("counted_person") === "1"; } catch (e) {}
+      if (person) return load_tag();
+      var events = ["pointermove", "pointerdown", "keydown", "wheel", "touchstart"];
+      function moved(event) {
+        if (!event.isTrusted) return;
+        events.forEach(function (name) { window.removeEventListener(name, moved, true); });
+        try { localStorage.setItem("counted_person", "1"); } catch (e) {}
+        load_tag();
+      }
+      events.forEach(function (name) { window.addEventListener(name, moved, {capture: true, passive: true}); });
+    })();
   </script>
 
   <meta charset="utf-8">
