@@ -58,6 +58,9 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
 
   function loadEmbedScript(cb) {
     if (window.bluesky && typeof window.bluesky.scan === 'function') { cb(); return; }
+    // The section with id="bluesky" is window.bluesky for the browser; the
+    // embed script would keep it there and not install its own functions.
+    window.bluesky = undefined;
     var s = document.createElement('script');
     s.src = EMBED_SCRIPT;
     s.async = true;
