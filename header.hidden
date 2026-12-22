@@ -24,9 +24,9 @@
   <link href="/fontawesome/css/all.css" rel="stylesheet">
 
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <!-- Google tag (gtag.js), for people only: a desktop browser is counted from the first movement of the pointer,
-       a key, the wheel or a touch on, and at once on its later visits (programs that run a real browser load a page
-       and move nothing); a phone is counted when the page loads; a browser driven by a program is not counted -->
+  <!-- Google tag (gtag.js), for people only: a browser, on a desktop or a phone, is counted from the first movement of
+       the pointer, a key, the wheel or a touch on, and at once on its later visits (programs that run a real browser
+       load a page and move nothing; some pose as an iPhone); a browser driven by a program is not counted -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -40,8 +40,8 @@
         tag.src = "https://www.googletagmanager.com/gtag/js?id=G-714JBVJZEV";
         document.head.appendChild(tag);
       }
-      var person = /Android|iPhone|iPad|Mobile/.test(navigator.userAgent);
-      try { person = person || localStorage.getItem("counted_person") === "1"; } catch (e) {}
+      var person = false;    // moved or touched something on an earlier visit: counted at once
+      try { person = localStorage.getItem("counted_person") === "1"; } catch (e) {}
       if (person) return load_tag();
       var events = ["pointermove", "pointerdown", "keydown", "wheel", "touchstart"];
       let first_position = null;    // the browser itself reports a pointer that rests when the page under it changes:
