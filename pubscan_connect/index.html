@@ -53,6 +53,10 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="../assets/style.css">
 <style>
+  .post-content { --link: #c9372f; --link-line: rgba(201, 55, 47, 0.35); }
+  @media (prefers-color-scheme: dark) { .post-content { --link: #ff8f85; --link-line: rgba(255, 143, 133, 0.4); } }
+  .post-content a { color: var(--link); font-weight: 400; text-decoration: underline; text-decoration-color: var(--link-line); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .post-content a:hover { text-decoration-color: currentColor; }
   .post-content h2 { font-size: 20px; font-weight: 600; margin: 34px 0 12px 0; }
   .post-content .abstract { background: var(--accent-soft); border-radius: 14px; padding: 20px 24px; margin: 0 0 28px 0; font-size: 17px; line-height: 1.7; }
   .post-content figure { margin: 22px 0 26px 0; }
