@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <!-- Google tag (gtag.js), for people only: a browser, on a desktop or a phone, is counted from the first movement of
+       the pointer, a key, the wheel or a touch on, and at once on its later visits (programs that run a real browser
+       load a page and move nothing; some pose as an iPhone); a browser driven by a program is not counted -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function () {
+      if (navigator.webdriver) return;
+      function load_tag() {
+        gtag('js', new Date());
+        gtag('config', 'G-714JBVJZEV');
+        var tag = document.createElement("script");
+        tag.async = true;
+        tag.src = "https://www.googletagmanager.com/gtag/js?id=G-714JBVJZEV";
+        document.head.appendChild(tag);
+      }
+      var person = false;    // moved or touched something on an earlier visit: counted at once
+      try { person = localStorage.getItem("counted_person") === "1"; } catch (e) {}
+      if (person) return load_tag();
+      var events = ["pointermove", "pointerdown", "keydown", "wheel", "touchstart"];
+      let first_position = null;    // the browser itself reports a pointer that rests when the page under it changes:
+                                     // only a pointer that changes its position counts
+      function moved(event) {
+        if (!event.isTrusted) return;
+        if (event.type === "pointermove") {
+            const position = event.screenX + "," + event.screenY;
+            if (first_position === null) first_position = position;
+            if (position === first_position) return;
+        }
+        events.forEach(function (name) { window.removeEventListener(name, moved, true); });
+        try { localStorage.setItem("counted_person", "1"); } catch (e) {}
+        load_tag();
+      }
+      events.forEach(function (name) { window.addEventListener(name, moved, {capture: true, passive: true}); });
+    })();
+  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five degrees of separation in science: a randomized test of pubScan Connect &#8211; Gregor Rot</title>
+<meta name="description" content="18,000 random pairs among 10.3 million researchers: 91.0% are linked by a chain of co-authors, on average 4.87 steps long.">
+<link rel="canonical" href="https://grexor.github.io/pubscan_connect/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Five degrees of separation in science: a randomized test of pubScan Connect">
+<meta property="og:description" content="18,000 random pairs among 10.3 million researchers: 91.0% are linked by a chain of co-authors, on average 4.87 steps long.">
+<meta property="og:url" content="https://grexor.github.io/pubscan_connect/">
+<meta property="og:image" content="https://grexor.github.io/pubscan_connect/fig1_steps.png">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .post-content h2 { font-size: 20px; font-weight: 600; margin: 34px 0 12px 0; }
+  .post-content .abstract { background: var(--accent-soft); border-radius: 14px; padding: 20px 24px; margin: 0 0 28px 0; font-size: 17px; line-height: 1.7; }
+  .post-content figure { margin: 22px 0 26px 0; }
+  .post-content figure img { width: 100%; max-width: 720px; height: auto; display: block; border-radius: 10px; border: 1px solid var(--border); cursor: zoom-in; background: #fff; }
+  .post-content figcaption { font-size: 13.5px; line-height: 1.55; color: var(--muted); margin-top: 8px; max-width: 720px; }
+  .post-content table.results { border-collapse: collapse; font-size: 14.5px; margin: 6px 0 22px 0; }
+  .post-content table.results th, .post-content table.results td { text-align: right; padding: 6px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  .post-content table.results th { font-weight: 600; vertical-align: bottom; line-height: 1.35; }
+  .post-content table.results th:first-child, .post-content table.results td:first-child { text-align: left; padding-left: 0; }
+  .post-content .table-scroll { overflow-x: auto; }
+  .post-content ol.refs { padding-left: 22px; font-size: 14.5px; }
+  .post-content ol.refs li { margin-bottom: 6px; }
+  .post-content code { font-family: 'IBM Plex Mono', monospace; font-size: 13.5px; }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <a href="../index.html" class="avatar-ring"><img class="avatar" src="../img/profile.jpg" alt="Gregor Rot"></a>
+    <h1><a href="../index.html">Gregor Rot</a></h1>
+    <p class="role">Bioinformatics Scientist &amp; Software Developer</p>
+    <p class="location"><i class="fas fa-location-dot"></i>Zürich, Switzerland</p>
+
+    <div class="tags">
+      <a class="tag" href="../index.html#research">#bioinformatics</a>
+      <a class="tag" href="../index.html#software">#computers</a>
+      <a class="tag" href="https://www.goodreads.com/user/show/6452080-gregor" target="_blank">#books</a>
+      <a class="tag" href="https://couchers.org/user/grexor" target="_blank">#couchers</a>
+    </div>
+
+    <p class="bio">
+      Bioinformatician studying RNA: alternative splicing, alternative polyadenylation, and interactions between RNA and proteins. I build the software and web apps behind it, including
+      <a href="https://expressRNA.org" target="_blank">expressRNA</a>,
+      <a href="https://microbeatlas.org" target="_blank">microbeAtlas</a>,
+      <a href="https://github.com/bedapub/splicekit" target="_blank">splicekit</a>,
+      <a href="https://github.com/grexor/pybio" target="_blank">pybio</a>,
+      <a href="https://expressrna.org/scanrbp" target="_blank">scanRBP</a> and
+      <a href="https://pubscan.org" target="_blank">pubscan</a>.
+    </p>
+    <div class="edu">
+      <div><i class="fas fa-graduation-cap"></i><span>MSc Computer Science<br><a href="http://www.uni-lj.si" target="_blank">University of Ljubljana</a></span></div>
+      <div><i class="fas fa-graduation-cap"></i><span>PhD Bioinformatics<br><a href="http://www.uzh.ch" target="_blank">University of Zurich</a></span></div>
+    </div>
+    <div class="social-icons">
+      <a href="https://github.com/grexor" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+      <a href="https://scholar.google.si/citations?hl=en&user=Mzz8rBAAAAAJ&view_op=list_works&sortby=pubdate" target="_blank" title="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+      <a href="https://orcid.org/0009-0001-7888-6687" target="_blank" title="ORCID"><img src="../img/orcid.logo.icon.svg" alt="ORCID"></a>
+      <a href="https://pubscan.org/Gregor_Rot_0009-0001-7888-6687" target="_blank" title="pubScan network"><i class="fas fa-diagram-project"></i></a>
+      <a href="https://bsky.app/profile/grexor.bsky.social" target="_blank" title="Bluesky"><i class="fab fa-bluesky"></i></a>
+      <a href="https://www.linkedin.com/in/gregorrot" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      <a href="https://www.instagram.com/gregor.42/?hl=en/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="http://youtube.com/@grexorai" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+      <a href="https://www.goodreads.com/user/show/6452080-gregor" target="_blank" title="Goodreads"><i class="fab fa-goodreads"></i></a>
+    </div>
+
+    <nav class="side-nav">
+      <a href="../index.html#research">Research</a>
+      <a href="../index.html#software">Software</a>
+      <a href="../index.html#bluesky">Bluesky</a>
+      <a href="../index.html#writing">Writing</a>
+      <a href="../index.html#philosophy">Philosophy &amp; notes</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <div class="crumbs"><a href="../index.html">&larr; Home</a></div>
+    <div class="page-date">2026-12</div>
+    <h1 class="page-title">Five degrees of separation in science: a randomized test of pubScan Connect</h1>
+
+    <div class="post-content">
+
+<p class="abstract">
+How many steps of co-authorship lie between two researchers? <a href="https://pubscan.org/connect" target="_blank">pubScan Connect</a> answers this for any two names. To see what a typical answer looks like, I let it search 18,000 pairs picked at random from the 10.3 million researchers in pubScan. <b>Two researchers picked by chance are linked in 91.0% of cases, on average by 4.87 steps, and 94.2% of the chains have six steps or fewer.</b>
+</p>
+
+<p>
+"Six degrees of separation" goes back to Stanley Milgram's letters of the 1960s, which reached a stranger through about five acquaintances [1]. Mathematicians play the same game with their Erdős number. For science as a whole, Mark Newman found in 2001 that the typical distance between two scientists "is about six" [2], and Facebook measured 4.74 steps between its users [3]. With the open data of <a href="https://openalex.org" target="_blank">OpenAlex</a> [4] and ORCID iDs, anybody can now look up their own chain.
+</p>
+
+<h2>How Connect counts</h2>
+
+<p>
+pubScan holds every work that OpenAlex (release of October 2026) attributes to an author with an ORCID iD: 10,297,502 researchers and 133 million publications. A step is a publication that two researchers have both written. Connect searches from both researchers at once until the two sides meet, so the chain it shows is a shortest one, not an estimate. Publications with more than 25 authors do not count: the hundreds of authors of a consortium paper need not know each other.
+</p>
+
+<p>
+The test: 10,000 pairs drawn uniformly at random from all researchers, and 2,000 pairs inside each of four groups by number of publications. Every pair was searched with the code of the live site.
+</p>
+
+<h2>Results</h2>
+
+<p>
+<b>Most researchers live in one connected world.</b> 9,818,531 researchers, 95.3% of all, form a single connected part in which everybody can reach everybody. Of 10,000 random pairs, 9,095 have a chain: 91.0%.
+</p>
+
+<p>
+<b>Five steps.</b> The chains are on average <b>4.87 steps</b> long (95% confidence interval 4.85 to 4.89), the median is 5. 71% have four or five steps and 94.2% have six or fewer. None of the random pairs were direct co-authors, and 6 were two steps apart. The longest chain has 10 steps.
+</p>
+
+<figure>
+<img src="fig1_steps.png" class="blog-img" alt="Bar chart of the number of steps between random pairs of researchers.">
+<figcaption><b>Figure 1.</b> Steps of co-authorship between two random researchers, for the 9,095 of 10,000 random pairs with a chain.</figcaption>
+</figure>
+
+<p>
+<b>The more publications, the closer.</b> Two random researchers with 100 or more publications each are 3.55 steps apart on average, two with at most four publications 5.89. Large publications matter less than one might think: when publications of any size count, the mean falls only from 4.87 to 4.66 steps.
+</p>
+
+<figure>
+<img src="fig3_publications.png" class="blog-img" alt="Mean number of steps between random researchers by number of publications.">
+<figcaption><b>Figure 2.</b> Mean steps between two random researchers of the same group, 2,000 random pairs per group.</figcaption>
+</figure>
+
+<p>
+<b>Seen from one researcher, the world has the same shape.</b> A full search from a single researcher gives the distance to all the others at once. For 30 random researchers the curves look alike and are only shifted by a step or two. From my own record the mean is 4.17 steps: 68% of all 10.3 million researchers are within four steps and 95% within six.
+</p>
+
+<figure>
+<img src="fig4_single_researchers.png" class="blog-img" alt="Share of all researchers at each number of steps from single researchers.">
+<figcaption><b>Figure 3.</b> Share of all 10.3 million researchers at each number of steps from one researcher, for 30 random researchers (blue) and for the author (orange).</figcaption>
+</figure>
+
+<p>
+<b>Can the answers be trusted?</b> All 33,112 chains were checked link by link, and a second, separately written search agreed with Connect in all 1,950 comparisons. A search took 0.10 seconds in the median.
+</p>
+
+<p>
+Two things to keep in mind. Only researchers with an ORCID iD are in the data, so real chains can be shorter. And OpenAlex sometimes gives a publication to a namesake, which creates links that do not exist; this is why Connect shows several independent chains and the publications behind every link.
+</p>
+
+<p>
+Try it with your own name at <a href="https://pubscan.org/connect" target="_blank">pubscan.org/connect</a>. If the answer is four or five, you are like most of science. If it is two, you probably know the person in the middle.
+</p>
+
+
+<ol class="refs">
+<li>Travers J, Milgram S. An experimental study of the small world problem. Sociometry 1969; 32(4): 425&#8211;443.</li>
+<li>Newman MEJ. The structure of scientific collaboration networks. PNAS 2001; 98(2): 404&#8211;409. <a href="https://doi.org/10.1073/pnas.98.2.404" target="_blank">doi:10.1073/pnas.98.2.404</a></li>
+<li>Backstrom L, Boldi P, Rosa M, Ugander J, Vigna S. Four degrees of separation. ACM Web Science Conference 2012. <a href="https://arxiv.org/abs/1111.4570" target="_blank">arXiv:1111.4570</a></li>
+<li>Priem J, Piwowar H, Orr R. OpenAlex: a fully-open index of scholarly works, authors, venues, institutions, and concepts. 2022. <a href="https://arxiv.org/abs/2205.01833" target="_blank">arXiv:2205.01833</a></li>
+</ol>
+
+    </div>
+
+    <div class="section" style="margin-top:56px;">
+      <div class="section-label"><i class="fas fa-layer-group"></i>More from the blog</div>
+      <div class="post-list compact">
+<div class="post-row"><div class="post-date">2026-09</div><div class="post-body"><a href="../running_woodway_ftms.html">Running, Woodway and FTMS</a></div></div>
+<div class="post-row"><div class="post-date">2026-08</div><div class="post-body"><a href="../couchers.html">Goodbye Couchsurfing, welcome Couchers</a></div></div>
+<div class="post-row"><div class="post-date">2026-05</div><div class="post-body"><a href="../sts.html">Save the sauna, or: how NOT to become a robot</a></div></div>
+<div class="post-row"><div class="post-date">2025-12</div><div class="post-body"><a href="../start_web_dev.html">Start webdev with Python, Apache and Docker</a></div></div>
+<div class="post-row"><div class="post-date">2025-05</div><div class="post-body"><a href="../pubscan.html">pubScan co-authorship networks</a></div></div>
+<div class="post-row"><div class="post-date">2024-12</div><div class="post-body"><a href="../whats_out_there.html">Kaj je tam zunaj? Whats out there? 366 days, 366 posts</a></div></div>
+<div class="post-row"><div class="post-date">2023-01</div><div class="post-body"><a href="../splicekit.html">splicekit: a comprehensive platform for differential splicing analysis of short-read RNA-seq data</a></div></div>
+<div class="post-row"><div class="post-date">2022-07</div><div class="post-body"><a href="../ef.html">Erich Fromm: To Have or to Be?</a></div></div>
+<div class="post-row"><div class="post-date">2022-01</div><div class="post-body"><a href="../mysql_binary.html">Mysql insert binary data from TAB files</a></div></div>
+<div class="post-row"><div class="post-date">2021-08</div><div class="post-body"><a href="../fm.html">Fifth-metatarsal Fracture, a transformative lesson</a></div></div>
+<div class="post-row"><div class="post-date">2021-05</div><div class="post-body"><a href="../js_href_onclick.html">Javascript functions and links</a></div></div>
+      </div>
+
+    <div id="disqus_thread"></div>
+    <script>
+    var disqus_config = function () {
+    this.page.title = "pubScan Connect: a randomized test";
+    this.page.url = "https://grexor.github.io/pubscan_connect/";
+    this.page.identifier = "blog_pubscan_connect";
+    };
+    (function() {
+    var d = document, s = d.createElement('script');
+    s.src = 'https://grexor.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+    })();
+    </script>
+    <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+
+  </main>
+
+</div>
+
+<footer class="site-footer">
+  <center>
+    <div class="footer-quote">When in doubt, remember: <a href="https://www.goodreads.com/book/show/287059.The_Situation_Is_Hopeless_But_Not_Serious" target="_blank">the situation is hopeless, but not serious</a>. Creativity is not a talent, <a href="https://expressrna.org/index.html?action=pacman" target="_blank">stay playful</a>.</div>
+    <a href="https://bsky.app/profile/grexor.bsky.social"><i class="fab fa-bluesky"></i>&nbsp;Follow me on Bluesky</a>
+    &nbsp;&nbsp;
+    <a href="https://www.linkedin.com/in/gregorrot"><i class="fab fa-linkedin"></i>&nbsp;Connect on LinkedIn</a>
+  </center>
+</footer>
+
+<div id="lightbox">
+  <span id="lightbox-close">&times;</span>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script src="../assets/site.js"></script>
+
+</body>
+</html>
