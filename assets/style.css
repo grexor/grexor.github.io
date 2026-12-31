@@ -274,6 +274,11 @@ a:hover { text-decoration: underline; }
   transition: background .15s;
 }
 .post-row:hover { background: var(--accent-soft); }
+/* the whole row opens the post, not only its title: the link of the title is stretched over the row, so that it
+   stays a real link (a click with ctrl or cmd, the middle button and the menu of the right button work as on any link) */
+.post-row { position: relative; cursor: pointer; }
+.post-row .post-body > a::after { content: ""; position: absolute; inset: 0; }
+.post-row:hover .post-body > a { color: var(--accent); }
 .post-row:last-child { border-bottom: none; }
 .post-row.current { background: var(--accent-soft); }
 .post-date {
