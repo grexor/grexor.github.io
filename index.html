@@ -43,7 +43,7 @@
 <title>Gregor Rot &#8211; Bioinformatics</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=202612314">
 </head>
 <body>
 
@@ -69,7 +69,7 @@
       <a href="https://github.com/bedapub/splicekit" target="_blank">splicekit</a>,
       <a href="https://github.com/grexor/pybio" target="_blank">pybio</a>,
       <a href="https://expressrna.org/scanrbp" target="_blank">scanRBP</a> and
-      <a href="https://pubscan.org" target="_blank">pubscan</a>.
+      <a href="https://pubscan.org" target="_blank">pubScan</a>.
     </p>
     <div class="edu">
       <div><i class="fas fa-graduation-cap"></i><span>MSc Computer Science<br><a href="http://www.uni-lj.si" target="_blank">University of Ljubljana</a></span></div>
@@ -90,86 +90,55 @@
     <nav class="side-nav">
       <a href="index.html#research">Research</a>
       <a href="index.html#software">Software</a>
-      <a href="index.html#bluesky">Bluesky</a>
-      <a href="index.html#writing">Writing</a>
       <a href="index.html#philosophy">Philosophy &amp; notes</a>
+      <a href="index.html#writing">Writing</a>
+      <a href="index.html#bluesky">Bluesky</a>
     </nav>
   </aside>
 
-  <main class="main">
+  <main class="main home">
 
+    <div class="duo">
     <section class="section" id="research">
       <div class="section-label"><i class="fas fa-dna"></i>Research</div>
-      <div class="card-grid">
-        <a class="card" href="https://expressrna.org/polyAI" target="_blank">
-          <i class="fas fa-brain card-icon"></i>
-          <div><h3>polyAI</h3><p>Deep learning prediction of mRNA cleavage and polyadenylation sites</p></div>
-        </a>
-        <a class="card" href="https://academic.oup.com/bioinformaticsadvances/article/4/1/vbae121/7735317" target="_blank">
-          <i class="fas fa-code-branch card-icon"></i>
-          <div><h3>Alternative splicing</h3><p>Identifying targets and regulatory patterns in short-read RNA-seq</p></div>
-        </a>
-        <a class="card" href="https://www.cell.com/cell-reports/references/S2211-1247(17)30522-3" target="_blank">
-          <i class="fas fa-dna card-icon"></i>
-          <div><h3>Alternative polyadenylation</h3><p>Genome-wide characterization of 3' end diversity</p></div>
-        </a>
-        <a class="card" href="https://expressrna.org/polyAtlas" target="_blank">
-          <i class="fas fa-map card-icon"></i>
-          <div><h3>polyAtlas</h3><p>Public polyA site atlases built from Nanopore direct-RNA sequencing across six species</p></div>
-        </a>
-        <a class="card" href="https://www.nature.com/articles/nsmb.1838" target="_blank">
-          <i class="fas fa-link card-icon"></i>
-          <div><h3>RNA&ndash;protein binding</h3><p>Mapping protein interactions across the transcriptome</p></div>
-        </a>
-        <a class="card" href="https://scholar.google.si/citations?hl=en&user=Mzz8rBAAAAAJ&view_op=list_works&sortby=pubdate" target="_blank">
-          <i class="fas fa-graduation-cap card-icon"></i>
-          <div><h3>Google Scholar</h3><p>List of publications on Google Scholar</p></div>
-        </a>
+      <div class="tile-grid">
+        <a class="tile" href="https://expressrna.org/polyAI" target="_blank"><span class="tile-icon"><i class="fas fa-brain"></i></span><div><h3>polyAI</h3><p>Deep learning prediction of mRNA cleavage and polyadenylation sites</p></div></a>
+        <a class="tile" href="https://academic.oup.com/bioinformaticsadvances/article/4/1/vbae121/7735317" target="_blank"><span class="tile-icon"><i class="fas fa-code-branch"></i></span><div><h3>Alternative splicing</h3><p>Identifying targets and regulatory patterns in short-read RNA-seq</p></div></a>
+        <a class="tile" href="https://www.cell.com/cell-reports/references/S2211-1247(17)30522-3" target="_blank"><span class="tile-icon"><i class="fas fa-dna"></i></span><div><h3>Alternative polyadenylation</h3><p>Genome-wide characterization of 3' end diversity</p></div></a>
+        <a class="tile" href="https://expressrna.org/polyAtlas" target="_blank"><span class="tile-icon"><i class="fas fa-map"></i></span><div><h3>polyAtlas</h3><p>Public polyA site atlases built from Nanopore direct-RNA sequencing across six species</p></div></a>
+        <a class="tile" href="https://www.nature.com/articles/nsmb.1838" target="_blank"><span class="tile-icon"><i class="fas fa-link"></i></span><div><h3>RNA&ndash;protein binding</h3><p>Mapping protein interactions across the transcriptome</p></div></a>
+        <a class="tile" href="https://scholar.google.si/citations?hl=en&user=Mzz8rBAAAAAJ&view_op=list_works&sortby=pubdate" target="_blank"><span class="tile-icon"><i class="fas fa-graduation-cap"></i></span><div><h3>Google Scholar</h3><p>List of publications on Google Scholar</p></div></a>
       </div>
     </section>
 
     <section class="section" id="software">
       <div class="section-label"><i class="fas fa-code"></i>Software</div>
-      <div class="card-grid">
-        <a class="card" href="https://expressRNA.org" target="_blank">
-          <img src="img/expressrna_logo.png" alt="">
-          <div><h3>expressRNA</h3><p>Transcriptomics bioinformatics platform</p></div>
-        </a>
-        <a class="card" href="https://microbeAtlas.org" target="_blank">
-          <img src="img/microbeatlas_logo.png" alt="">
-          <div><h3>microbeAtlas</h3><p>Microbes on the web</p></div>
-        </a>
-        <a class="card" href="https://pubscan.org" target="_blank">
-          <img src="img/pubscan_logo.jpg" alt="">
-          <div><h3>pubScan</h3><p>Co-authorship networks from PubMed data</p></div>
-        </a>
-        <a class="card" href="https://github.com/bedapub/splicekit" target="_blank">
-          <img src="img/splicekit_logo.png" alt="">
-          <div><h3>splicekit</h3><p>Platform for differential splicing analysis</p></div>
-        </a>
-        <a class="card" href="https://expressrna.org/scanrbp" target="_blank">
-          <img src="img/scanRBP_logo.png" alt="">
-          <div><h3>scanRBP</h3><p>Scanning for RNA-binding protein motifs</p></div>
-        </a>
-        <a class="card" href="https://github.com/grexor/pybio" target="_blank">
-          <img src="img/pybio_logo.png" alt="">
-          <div><h3>pybio</h3><p>Genome acrobatics, in Python</p></div>
-        </a>
+      <div class="tile-grid">
+        <a class="tile" href="https://expressRNA.org" target="_blank"><span class="tile-icon full"><img src="img/expressrna_logo.svg" alt=""></span><div><h3>expressRNA</h3><p>Transcriptomics bioinformatics platform</p></div></a>
+        <a class="tile" href="https://microbeAtlas.org" target="_blank"><span class="tile-icon logo"><img src="img/microbeatlas_logo.png" alt=""></span><div><h3>microbeAtlas</h3><p>Microbes on the web</p></div></a>
+        <a class="tile" href="https://pubscan.org" target="_blank"><span class="tile-icon full"><img src="img/pubscan_icon.svg" alt=""></span><div><h3>pubScan</h3><p>Co-authorship networks from PubMed data</p></div></a>
+        <a class="tile" href="https://github.com/bedapub/splicekit" target="_blank"><span class="tile-icon"><i class="fas fa-scissors"></i></span><div><h3>splicekit</h3><p>Platform for differential splicing analysis</p></div></a>
+        <a class="tile" href="https://expressrna.org/scanrbp" target="_blank"><span class="tile-icon"><i class="fas fa-magnifying-glass"></i></span><div><h3>scanRBP</h3><p>Scanning for RNA-binding protein motifs</p></div></a>
+        <a class="tile" href="https://github.com/grexor/pybio" target="_blank"><span class="tile-icon"><i class="fab fa-python"></i></span><div><h3>pybio</h3><p>Genome acrobatics, in Python</p></div></a>
       </div>
     </section>
+    </div>
 
-    <section class="section" id="bluesky">
-      <div class="section-label"><i class="fab fa-bluesky"></i>Latest on Bluesky</div>
-      <div class="card-grid bsky-grid" id="bsky-feed">
-        <div class="bsky-loading">Loading latest posts&hellip;</div>
-        <div class="bsky-loading">Loading latest posts&hellip;</div>
-        <div class="bsky-loading">Loading latest posts&hellip;</div>
+    <section class="section split-two compact" id="philosophy">
+      <div class="quote-box">
+        <div class="section-label"><i class="fas fa-feather"></i>Philosophy</div>
+        <a href="philosophy.html">The truth</a> is rarely pure and never simple.<br>
+        Life through <a href="poems.html">poems</a>.
+      </div>
+      <div class="quote-box">
+        <div class="section-label"><i class="fas fa-note-sticky"></i>Notes</div>
+        <a href="https://gist.github.com/grexor" target="_blank">Short code notes</a>: IT stuff I use and re-use.
       </div>
     </section>
 
     <section class="section" id="writing">
       <div class="section-label"><i class="fas fa-pen-nib"></i>Writing</div>
-      <div class="post-list">
+      <div class="post-list inline">
         <div class="post-row"><div class="post-date">2026&#8209;12</div><div class="post-body"><a href="pubscan_connect/index.html">Five degrees of separation in science</a><div class="post-excerpt">A randomized test of pubScan Connect: 18,000 random pairs among 10.3 million researchers.</div></div></div>
         <div class="post-row"><div class="post-date">2026&#8209;09</div><div class="post-body"><a href="running_woodway_ftms.html">Running, Woodway and FTMS</a><div class="post-excerpt">Getting treadmill runs into Strava by talking to a Woodway console over Bluetooth FTMS.</div></div></div>
         <div class="post-row"><div class="post-date">2026&#8209;08</div><div class="post-body"><a href="couchers.html">Goodbye Couchsurfing, welcome Couchers</a><div class="post-excerpt">Why Couchsurfing's rebuild broke everything, and why Couchers feels like a better home.</div></div></div>
@@ -185,15 +154,12 @@
       </div>
     </section>
 
-    <section class="section split-two" id="philosophy">
-      <div class="quote-box">
-        <div class="section-label"><i class="fas fa-feather"></i>Philosophy</div>
-        <a href="philosophy.html">The truth</a> is rarely pure and never simple.<br>
-        Life through <a href="poems.html">poems</a>.
-      </div>
-      <div class="quote-box">
-        <div class="section-label"><i class="fas fa-note-sticky"></i>Notes</div>
-        <a href="https://gist.github.com/grexor" target="_blank">Short code notes</a>: IT stuff I use and re-use.
+    <section class="section" id="bluesky">
+      <div class="section-label"><i class="fab fa-bluesky"></i>Latest on Bluesky</div>
+      <div class="card-grid bsky-grid" id="bsky-feed">
+        <div class="bsky-loading">Loading latest posts&hellip;</div>
+        <div class="bsky-loading">Loading latest posts&hellip;</div>
+        <div class="bsky-loading">Loading latest posts&hellip;</div>
       </div>
     </section>
 
